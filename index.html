@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hélio Dizaró | Consultor Imobiliário de Alto Padrão — CRECI-SC 112987</title>
+  <meta name="description" content="Assessoria imobiliária exclusiva em Itapema, Balneário Camboriú e Florianópolis. Imóveis frente mar, lançamentos e oportunidades para investidores.">
+  <style>
+    :root {
+      --navy: #0a192f;
+      --navy-light: #13294b;
+      --navy-deep: #06101f;
+      --emerald: #0e7c5b;
+      --emerald-hover: #0a6348;
+      --emerald-light: #e6f4ef;
+      --gold: #d4af37;
+      --gold-light: #f0d78c;
+      --gold-dark: #b08d22;
+      --bg-light: #f8f9fb;
+      --white: #ffffff;
+      --text-dark: #1a2433;
+      --text-muted: #526075;
+      --border-light: #e2e8f0;
+      --shadow-sm: 0 4px 12px rgba(10, 25, 47, 0.06);
+      --shadow-md: 0 12px 30px rgba(10, 25, 47, 0.12);
+      --shadow-lg: 0 20px 50px rgba(10, 25, 47, 0.22);
+      --radius: 12px;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-dark);
+      background-color: var(--bg-light);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      line-height: 1.25;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Buttons / CTAs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 2px solid transparent;
+      text-align: center;
+    }
+
+    .btn-emerald {
+      background-color: var(--emerald);
+      color: var(--white);
+      box-shadow: 0 6px 20px rgba(14, 124, 91, 0.3);
+    }
+
+    .btn-emerald:hover {
+      background-color: var(--emerald-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(14, 124, 91, 0.4);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--navy-deep);
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-gold {
+      background-color: transparent;
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .btn-outline-gold:hover {
+      background-color: var(--gold);
+      color: var(--navy-deep);
+    }
+
+    .btn-outline-navy {
+      background-color: transparent;
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .btn-outline-navy:hover {
+      background-color: var(--navy);
+      color: var(--white);
+    }
+
+    /* Fixed Header */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: rgba(10, 25, 47, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      transition: var(--transition);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 78px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.5px;
+    }
+
+    .brand-creci {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      color: #dbe4f0;
+      font-size: 0.95rem;
+      font-weight: 500;
+      position: relative;
+      padding: 6px 0;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--gold);
+      transition: width 0.25s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--gold-light);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-btn {
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lang-btn:hover {
+      background-color: rgba(212, 175, 55, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .lang-btn.active {
+      background-color: var(--gold);
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35);
+    }
+
+    .header-cta {
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 6px;
+      padding: 8px 10px;
+      cursor: pointer;
+      color: var(--gold-light);
+    }
+
+    .menu-toggle svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .nav-mobile {
+      display: none;
+      flex-direction: column;
+      background-color: var(--navy-deep);
+      padding: 16px 24px 24px;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      gap: 12px;
+    }
+
+    .nav-mobile.open {
+      display: flex;
+    }
+
+    .nav-mobile .nav-link {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 1.05rem;
+    }
+
+    .nav-mobile-lang {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    /* Section Headings */
+    .section {
+      padding: 96px 0;
+      scroll-margin-top: 78px;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 56px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--emerald);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 2.3rem;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .gold-divider {
+      width: 64px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--emerald));
+      margin: 18px auto 0;
+      border-radius: 2px;
+    }
+
+    /* Hero / Início */
+    .hero {
+      padding: 136px 0 88px;
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-light) 100%);
+      color: var(--white);
+      position: relative;
+      scroll-margin-top: 78px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero-text {
+      font-size: 1.12rem;
+      color: #cbd5e1;
+      margin-bottom: 32px;
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .stat-item span {
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    .hero-photo-wrap {
+      max-width: 430px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-photo-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid rgba(212, 175, 55, 0.55);
+      box-shadow: var(--shadow-lg);
+      background-color: var(--navy-light);
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .hero-contact-card {
+      background-color: var(--white);
+      color: var(--navy);
+      padding: 18px 22px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      border-inline-start: 5px solid var(--emerald);
+      border-bottom: 2px solid rgba(212, 175, 55, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-contact-card strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .hero-contact-card span {
+      font-size: 0.88rem;
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .hero-contact-badge {
+      background-color: var(--emerald-light);
+      color: var(--emerald-hover);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+
+    /* Oferta em Destaque da Semana */
+    .featured-offer {
+      padding: 72px 0;
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .offer-card {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--white);
+    }
+
+    .offer-image {
+      position: relative;
+      min-height: 380px;
+    }
+
+    .offer-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .offer-content {
+      padding: 44px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .offer-tag {
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      margin-bottom: 10px;
+    }
+
+    .offer-content h2 {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      color: var(--white);
+    }
+
+    .offer-content p {
+      color: #cbd5e1;
+      margin-bottom: 22px;
+      font-size: 1rem;
+    }
+
+    .offer-highlight-box {
+      background-color: rgba(14, 124, 91, 0.25);
+      border: 1px solid rgba(14, 124, 91, 0.7);
+      border-inline-start: 4px solid var(--gold);
+      padding: 18px 20px;
+      border-radius: 8px;
+      margin-bottom: 28px;
+    }
+
+    .offer-highlight-box strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .offer-highlight-box span {
+      display: block;
+      font-size: 0.94rem;
+      color: #e2e8f0;
+    }
+
+    .offer-installment {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--gold-light) !important;
+      font-weight: 600;
+    }
+
+    /* Imóveis */
+    .properties-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 36px;
+    }
+
+    .property-card {
+      background-color: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .property-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(212, 175, 55, 0.6);
+    }
+
+    .property-img-wrap {
+      position: relative;
+      height: 300px;
+      overflow: hidden;
+    }
+
+    .property-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .property-card:hover .property-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .property-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background-color: rgba(10, 25, 47, 0.88);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+
+    .property-price-tag {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      background-color: var(--emerald);
+      color: var(--white);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1.08rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .property-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .property-location {
+      font-size: 0.85rem;
+      color: var(--emerald);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .property-body h3 {
+      font-size: 1.45rem;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .property-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .spec-pill {
+      background-color: var(--bg-light);
+      border: 1px solid var(--border-light);
+      color: var(--navy);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .property-desc {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 24px;
+      flex: 1;
+    }
+
+    .property-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .property-actions .btn {
+      flex: 1;
+      min-width: 150px;
+      padding: 12px 18px;
+      font-size: 0.92rem;
+    }
+
+    /* Sobre */
+    .about-section {
+      background-color: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .about-image-box {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border-bottom: 5px solid var(--gold);
+    }
+
+    .about-image-box img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .about-content .section-eyebrow {
+      margin-bottom: 8px;
+    }
+
+    .about-content h2 {
+      font-size: 2.2rem;
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      font-size: 1.02rem;
+    }
+
+    .audience-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 30px;
+    }
+
+    .audience-tag {
+      background-color: var(--emerald-light);
+      color: var(--emerald-hover);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: 1px solid rgba(14, 124, 91, 0.2);
+    }
+
+    /* Serviços */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .service-card {
+      background-color: var(--white);
+      padding: 32px 28px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold);
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background-color: var(--navy);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .service-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .service-card h3 {
+      font-size: 1.25rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .service-link {
+      color: var(--emerald);
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .service-link:hover {
+      color: var(--navy);
+      gap: 10px;
+    }
+
+    /* Contato */
+    .contact-section {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+      color: var(--white);
+    }
+
+    .contact-section .section-eyebrow {
+      color: var(--gold-light);
+    }
+
+    .contact-section .section-title {
+      color: var(--white);
+    }
+
+    .contact-section .section-subtitle {
+      color: #cbd5e1;
+    }
+
+    .contact-box {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 18px;
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .contact-item-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background-color: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-item-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--gold-light);
+      margin-bottom: 2px;
+    }
+
+    .contact-item span {
+      color: #e2e8f0;
+      font-size: 0.96rem;
+    }
+
+    .contact-cta-panel {
+      background-color: var(--white);
+      color: var(--navy);
+      padding: 36px 32px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      border-top: 5px solid var(--emerald);
+    }
+
+    .contact-cta-panel h3 {
+      font-size: 1.55rem;
+      margin-bottom: 12px;
+      color: var(--navy);
+    }
+
+    .contact-cta-panel p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .contact-cta-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--navy-deep);
+      color: #94a3b8;
+      padding: 28px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    .footer strong {
+      color: var(--gold-light);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1060px) {
+      .nav-desktop,
+      .header-actions {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .hero-grid,
+      .offer-card,
+      .about-grid,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 112px 0 64px;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .hero-contact-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .properties-grid,
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+
+      .section-title {
+        font-size: 1.85rem;
+      }
+
+      .offer-content,
+      .contact-box {
+        padding: 28px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Menu de Navegação Superior Fixo -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-name">Hélio Dizaró</span>
+        <span class="brand-creci" data-i18n="brand_creci">Consultor Imobiliário • CRECI-SC 112987</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="#inicio" class="nav-link active" data-i18n="nav_inicio">Início</a>
+        <a href="#imoveis" class="nav-link" data-i18n="nav_imoveis">Imóveis</a>
+        <a href="#sobre" class="nav-link" data-i18n="nav_sobre">Sobre</a>
+        <a href="#servicos" class="nav-link" data-i18n="nav_servicos">Serviços</a>
+        <a href="#contato" class="nav-link" data-i18n="nav_contato">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switcher" aria-label="Selecionar idioma">
+          <button type="button" class="lang-btn" data-lang="en" title="English" aria-label="Translate to English">🇺🇸</button>
+          <button type="button" class="lang-btn" data-lang="es" title="Español" aria-label="Traducir al Español">🇪🇸</button>
+          <button type="button" class="lang-btn" data-lang="ar" title="العربية" aria-label="الترجمة إلى العربية">🇸🇦</button>
+        </div>
+        <a href="formulario.html" class="btn btn-gold header-cta" data-i18n="cta_falar">Falar com Corretor</a>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="nav-mobile" id="navMobile" aria-label="Navegação móvel">
+      <a href="#inicio" class="nav-link" data-i18n="nav_inicio">Início</a>
+      <a href="#imoveis" class="nav-link" data-i18n="nav_imoveis">Imóveis</a>
+      <a href="#sobre" class="nav-link" data-i18n="nav_sobre">Sobre</a>
+      <a href="#servicos" class="nav-link" data-i18n="nav_servicos">Serviços</a>
+      <a href="#contato" class="nav-link" data-i18n="nav_contato">Contato</a>
+      <div class="nav-mobile-lang" aria-label="Selecionar idioma">
+        <button type="button" class="lang-btn" data-lang="en" title="English" aria-label="Translate to English">🇺🇸</button>
+        <button type="button" class="lang-btn" data-lang="es" title="Español" aria-label="Traducir al Español">🇪🇸</button>
+        <button type="button" class="lang-btn" data-lang="ar" title="العربية" aria-label="الترجمة إلى العربية">🇸🇦</button>
+      </div>
+      <a href="formulario.html" class="btn btn-gold" style="margin-top: 8px;" data-i18n="cta_falar">Falar com Corretor</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. INÍCIO -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge" data-i18n="hero_badge">Alto Padrão • Litoral Catarinense</span>
+          <h1 data-i18n="hero_title">Imóveis Exclusivos em <span>Itapema, Balneário Camboriú e Florianópolis</span></h1>
+          <p class="hero-text" data-i18n="hero_text">
+            Assessoria imobiliária estratégica, discreta e segura com <strong>Hélio Dizaró (CRECI-SC 112987)</strong>. Conectamos investidores e compradores exigentes às melhores oportunidades frente mar e empreendimentos de luxo.
+          </p>
+          <div class="hero-actions">
+            <a href="formulario.html" class="btn btn-emerald" data-i18n="cta_agendar">Agendar Visita</a>
+            <a href="formulario.html" class="btn btn-outline-gold" data-i18n="cta_falar">Falar com Corretor</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>CRECI-SC 112987</strong>
+              <span data-i18n="stat1_desc">Atuação certificada e segura</span>
+            </div>
+            <div class="stat-item">
+              <strong data-i18n="stat2_title">Seg a Dom • 8h às 20h</strong>
+              <span data-i18n="stat2_desc">Atendimento exclusivo todos os dias</span>
+            </div>
+            <div class="stat-item">
+              <strong data-i18n="stat3_title">3 Polos de Luxo</strong>
+              <span data-i18n="stat3_desc">Itapema, BC e Florianópolis</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrap">
+          <div class="hero-photo-frame">
+            <img src="imagens/corretor.jpg" alt="Hélio Dizaró - Consultor Imobiliário CRECI-SC 112987">
+          </div>
+          <div class="hero-contact-card">
+            <div>
+              <strong data-i18n="card_corretor_nome">Hélio Dizaró • Consultor Especialista</strong>
+              <span>WhatsApp: (47) 98413-5176</span>
+            </div>
+            <span class="hero-contact-badge" data-i18n="card_corretor_badge">Atendimento VIP</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFERTA EM DESTAQUE DA SEMANA -->
+    <section class="featured-offer">
+      <div class="container">
+        <div class="offer-card reveal">
+          <div class="offer-image">
+            <img src="imagens/oferta-destaque.jpg" alt="Lançamento Exclusivo Beira-Mar em Itapema - SC">
+          </div>
+          <div class="offer-content">
+            <span class="offer-tag" data-i18n="offer_tag">Lançamento Exclusivo Beira-Mar • Itapema – SC</span>
+            <h2 data-i18n="offer_title">Seu Resort Particular no Litoral Catarinense</h2>
+            <p data-i18n="offer_desc">
+              Localizado diretamente à beira-mar em uma das regiões que mais valorizam no Brasil, este empreendimento entrega infraestrutura completa de resort particular com privacidade, sofisticação e alto potencial de rentabilidade.
+            </p>
+            <div class="offer-highlight-box">
+              <strong data-i18n="offer_box_title">Condição Especial: 20% de Desconto à Vista</strong>
+              <span data-i18n="offer_box_sub">Condições exclusivas de pré-lançamento para garantir tabela e unidades selecionadas.</span>
+              <span class="offer-installment" data-i18n="offer_box_inst">Parcelamento em 120 meses com entrada facilitada que cabe no seu bolso.</span>
+            </div>
+            <div class="hero-actions" style="margin-bottom: 0;">
+              <a href="formulario.html" class="btn btn-gold" data-i18n="cta_interesse">Tenho Interesse</a>
+              <a href="formulario.html" class="btn btn-outline-gold" data-i18n="cta_falar">Falar com Corretor</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. IMÓVEIS -->
+    <section class="section" id="imoveis">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="prop_eyebrow">Portfólio Selecionado</span>
+          <h2 class="section-title" data-i18n="prop_title">Imóveis em Destaque</h2>
+          <p class="section-subtitle" data-i18n="prop_subtitle">
+            Oportunidades únicas selecionadas para moradia de alto padrão e valorização patrimonial sólida.
+          </p>
+          <div class="gold-divider"></div>
+        </div>
+
+        <div class="properties-grid">
+          <!-- Imóvel 1 -->
+          <article class="property-card reveal">
+            <div class="property-img-wrap">
+              <img src="imagens/imovel-1.jpg" alt="Residência Frente Mar Contemporânea com Design Amadeirado em Meia Praia">
+              <span class="property-badge" data-i18n="p1_badge">Frente Mar • Vista 360°</span>
+              <span class="property-price-tag">R$ 3.900.000,00</span>
+            </div>
+            <div class="property-body">
+              <span class="property-location" data-i18n="p1_loc">Meia Praia • Itapema – SC</span>
+              <h3 data-i18n="p1_title">Residência Frente Mar Contemporânea com Design Amadeirado</h3>
+              <div class="property-specs">
+                <span class="spec-pill" data-i18n="p1_spec1">3 Suítes (3 Quartos)</span>
+                <span class="spec-pill" data-i18n="p1_spec2">290 m² Privativos</span>
+                <span class="spec-pill" data-i18n="p1_spec3">Visão 360° Mar</span>
+              </div>
+              <p class="property-desc" data-i18n="p1_desc">
+                Projeto moderno com acabamentos amadeirados sofisticados, amplos ambientes integrados e localização privilegiada de frente para o mar com vista panorâmica em 360 graus.
+              </p>
+              <div class="property-actions">
+                <a href="formulario.html" class="btn btn-emerald" data-i18n="cta_interesse">Tenho Interesse</a>
+                <a href="formulario.html" class="btn btn-outline-navy" data-i18n="cta_agendar">Agendar Visita</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Imóvel 2 -->
+          <article class="property-card reveal">
+            <div class="property-img-wrap">
+              <img src="imagens/imovel-2.jpg" alt="Mansão Futurista Frente Mar Integrada à Natureza">
+              <span class="property-badge" data-i18n="p2_badge">Condomínio Fechado • Mobiliada</span>
+              <span class="property-price-tag">R$ 5.000.000,00</span>
+            </div>
+            <div class="property-body">
+              <span class="property-location" data-i18n="p2_loc">Litoral Catarinense • Condomínio de Alto Padrão</span>
+              <h3 data-i18n="p2_title">Mansão Futurista Integrada à Natureza</h3>
+              <div class="property-specs">
+                <span class="spec-pill" data-i18n="p2_spec1">4 Suítes (4 Quartos)</span>
+                <span class="spec-pill" data-i18n="p2_spec2">350 m² • 2 Pisos</span>
+                <span class="spec-pill" data-i18n="p2_spec3">Piscina Olímpica & Hidro</span>
+              </div>
+              <p class="property-desc" data-i18n="p2_desc">
+                Imóvel moderno e futurista, totalmente mobiliado, em condomínio de altíssima segurança. Conta com vista direta para a praia, área gourmet completa, piscina olímpica ampla e hidromassagem.
+              </p>
+              <div class="property-actions">
+                <a href="formulario.html" class="btn btn-emerald" data-i18n="cta_interesse">Tenho Interesse</a>
+                <a href="formulario.html" class="btn btn-outline-navy" data-i18n="cta_agendar">Agendar Visita</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SOBRE -->
+    <section class="section about-section" id="sobre">
+      <div class="container about-grid">
+        <div class="about-image-box reveal">
+          <img src="imagens/corretor.jpg" alt="Hélio Dizaró - Consultor Imobiliário Especialista">
+        </div>
+
+        <div class="about-content reveal">
+          <span class="section-eyebrow" data-i18n="about_eyebrow">Sobre o Consultor</span>
+          <h2>Hélio Dizaró — CRECI-SC 112987</h2>
+          <p data-i18n="about_p1">
+            Especialista no mercado imobiliário de luxo nos bairros mais valorizados de <strong>Itapema, Balneário Camboriú e Florianópolis</strong>, atuo com foco absoluto em segurança jurídica, discrição e maximização de valorização patrimonial.
+          </p>
+          <p data-i18n="about_p2">
+            Minha assessoria foi desenhada sob medida para atender clientes exigentes que buscam imóveis singulares ou oportunidades estratégicas de investimento no litoral catarinense:
+          </p>
+          <div class="audience-tags">
+            <span class="audience-tag" data-i18n="aud1">Investidores Nacionais e Estrangeiros</span>
+            <span class="audience-tag" data-i18n="aud2">Empresários e Industriais</span>
+            <span class="audience-tag" data-i18n="aud3">Médicos, Dentistas e Advogados</span>
+            <span class="audience-tag" data-i18n="aud4">Produtores Rurais</span>
+            <span class="audience-tag" data-i18n="aud5">Atletas e Influenciadores</span>
+          </div>
+          <a href="formulario.html" class="btn btn-emerald" data-i18n="cta_falar">Falar com Corretor</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SERVIÇOS -->
+    <section class="section" id="servicos">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="serv_eyebrow">Assessoria Completa</span>
+          <h2 class="section-title" data-i18n="serv_title">Serviços Imobiliários Exclusivos</h2>
+          <p class="section-subtitle" data-i18n="serv_subtitle">
+            Soluções personalizadas de ponta a ponta para compradores, investidores e proprietários.
+          </p>
+          <div class="gold-divider"></div>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            </div>
+            <h3 data-i18n="s1_title">Compra e Venda de Alto Padrão</h3>
+            <p data-i18n="s1_desc">Intermediação estratégica e confidencial das melhores residências, coberturas e lançamentos frente mar.</p>
+            <a href="formulario.html" class="service-link" data-i18n="cta_interesse_arrow">Tenho Interesse &rarr;</a>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M16 8l-4 4-4-4"></path>
+                <path d="M12 12v6"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="s2_title">Captação para Proprietários</h3>
+            <p data-i18n="s2_desc">Divulgação qualificada e direcionada a compradores de alto poder aquisitivo para vender seu imóvel com agilidade e valor justo.</p>
+            <a href="formulario.html" class="service-link" data-i18n="cta_falar_arrow">Falar com Corretor &rarr;</a>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="1" x2="12" y2="23"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="s3_title">Avaliação Estratégica de Mercado</h3>
+            <p data-i18n="s3_desc">Precificação técnica baseada em dados reais de valorização, padrão construtivo e liquidez por bairro.</p>
+            <a href="formulario.html" class="service-link" data-i18n="cta_interesse_arrow">Tenho Interesse &rarr;</a>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                <polyline points="17 6 23 6 23 12"></polyline>
+              </svg>
+            </div>
+            <h3 data-i18n="s4_title">Consultoria para Investidores</h3>
+            <p data-i18n="s4_desc">Análise de rentabilidade, oportunidades em pré-lançamentos e diversificação patrimonial segura no litoral.</p>
+            <a href="formulario.html" class="service-link" data-i18n="cta_falar_arrow">Falar com Corretor &rarr;</a>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+            </div>
+            <h3 data-i18n="s5_title">Financiamento e Documentação</h3>
+            <p data-i18n="s5_desc">Suporte completo na aprovação de crédito, análise documental e acompanhamento até a escritura definitiva.</p>
+            <a href="formulario.html" class="service-link" data-i18n="cta_interesse_arrow">Tenho Interesse &rarr;</a>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <h3 data-i18n="s6_title">Agendamento de Visitas VIP</h3>
+            <p data-i18n="s6_desc">Visitas presenciais ou por vídeo ao vivo, organizadas de segunda a domingo no horário mais conveniente para você.</p>
+            <a href="formulario.html" class="service-link" data-i18n="cta_agendar_arrow">Agendar Visita &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTATO -->
+    <section class="section contact-section" id="contato">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="cont_eyebrow">Atendimento Direto e Exclusivo</span>
+          <h2 class="section-title" data-i18n="cont_title">Pronto para Encontrar Seu Próximo Imóvel?</h2>
+          <p class="section-subtitle" data-i18n="cont_subtitle">
+            Entre em contato agora para receber informações detalhadas, tabelas de lançamento ou agendar uma visita privativa.
+          </p>
+          <div class="gold-divider"></div>
+        </div>
+
+        <div class="contact-box reveal">
+          <div class="contact-info-list">
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </div>
+              <div>
+                <strong data-i18n="cont_wpp_label">WhatsApp Comercial</strong>
+                <span>(47) 98413-5176</span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div>
+                <strong data-i18n="cont_hr_label">Horário de Atendimento</strong>
+                <span data-i18n="cont_hr_val">Segunda-feira a Domingo, das 08h00 às 20h00</span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div>
+                <strong data-i18n="cont_area_label">Áreas de Atuação</strong>
+                <span data-i18n="cont_area_val">Bairros de alto padrão em Itapema, Balneário Camboriú e Florianópolis – SC</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-cta-panel">
+            <h3 data-i18n="cont_panel_title">Atendimento Personalizado</h3>
+            <p data-i18n="cont_panel_desc">
+              Seja para comprar, investir ou anunciar seu imóvel com exclusividade, preencha seus dados e receba retorno rápido.
+            </p>
+            <div class="contact-cta-buttons">
+              <a href="formulario.html" class="btn btn-emerald" data-i18n="cta_falar">Falar com Corretor</a>
+              <a href="formulario.html" class="btn btn-gold" data-i18n="cta_agendar">Agendar Visita</a>
+              <a href="formulario.html" class="btn btn-outline-navy" data-i18n="cta_interesse">Tenho Interesse</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p data-i18n="footer_text">
+        <strong>Hélio Dizaró</strong> — Consultor Imobiliário Especialista | <strong>CRECI-SC 112987</strong><br>
+        Itapema • Balneário Camboriú • Florianópolis | Atendimento todos os dias das 8h às 20h
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const translations = {
+        pt: {
+          brand_creci: "Consultor Imobiliário • CRECI-SC 112987",
+          nav_inicio: "Início",
+          nav_imoveis: "Imóveis",
+          nav_sobre: "Sobre",
+          nav_servicos: "Serviços",
+          nav_contato: "Contato",
+          cta_falar: "Falar com Corretor",
+          cta_agendar: "Agendar Visita",
+          cta_interesse: "Tenho Interesse",
+          cta_interesse_arrow: "Tenho Interesse &rarr;",
+          cta_falar_arrow: "Falar com Corretor &rarr;",
+          cta_agendar_arrow: "Agendar Visita &rarr;",
+          hero_badge: "Alto Padrão • Litoral Catarinense",
+          hero_title: "Imóveis Exclusivos em <span>Itapema, Balneário Camboriú e Florianópolis</span>",
+          hero_text: "Assessoria imobiliária estratégica, discreta e segura com <strong>Hélio Dizaró (CRECI-SC 112987)</strong>. Conectamos investidores e compradores exigentes às melhores oportunidades frente mar e empreendimentos de luxo.",
+          stat1_desc: "Atuação certificada e segura",
+          stat2_title: "Seg a Dom • 8h às 20h",
+          stat2_desc: "Atendimento exclusivo todos os dias",
+          stat3_title: "3 Polos de Luxo",
+          stat3_desc: "Itapema, BC e Florianópolis",
+          card_corretor_nome: "Hélio Dizaró • Consultor Especialista",
+          card_corretor_badge: "Atendimento VIP",
+          offer_tag: "Lançamento Exclusivo Beira-Mar • Itapema – SC",
+          offer_title: "Seu Resort Particular no Litoral Catarinense",
+          offer_desc: "Localizado diretamente à beira-mar em uma das regiões que mais valorizam no Brasil, este empreendimento entrega infraestrutura completa de resort particular com privacidade, sofisticação e alto potencial de rentabilidade.",
+          offer_box_title: "Condição Especial: 20% de Desconto à Vista",
+          offer_box_sub: "Condições exclusivas de pré-lançamento para garantir tabela e unidades selecionadas.",
+          offer_box_inst: "Parcelamento em 120 meses com entrada facilitada que cabe no seu bolso.",
+          prop_eyebrow: "Portfólio Selecionado",
+          prop_title: "Imóveis em Destaque",
+          prop_subtitle: "Oportunidades únicas selecionadas para moradia de alto padrão e valorização patrimonial sólida.",
+          p1_badge: "Frente Mar • Vista 360°",
+          p1_loc: "Meia Praia • Itapema – SC",
+          p1_title: "Residência Frente Mar Contemporânea com Design Amadeirado",
+          p1_spec1: "3 Suítes (3 Quartos)",
+          p1_spec2: "290 m² Privativos",
+          p1_spec3: "Visão 360° Mar",
+          p1_desc: "Projeto moderno com acabamentos amadeirados sofisticados, amplos ambientes integrados e localização privilegiada de frente para o mar com vista panorâmica em 360 graus.",
+          p2_badge: "Condomínio Fechado • Mobiliada",
+          p2_loc: "Litoral Catarinense • Condomínio de Alto Padrão",
+          p2_title: "Mansão Futurista Integrada à Natureza",
+          p2_spec1: "4 Suítes (4 Quartos)",
+          p2_spec2: "350 m² • 2 Pisos",
+          p2_spec3: "Piscina Olímpica & Hidro",
+          p2_desc: "Imóvel moderno e futurista, totalmente mobiliado, em condomínio de altíssima segurança. Conta com vista direta para a praia, área gourmet completa, piscina olímpica ampla e hidromassagem.",
+          about_eyebrow: "Sobre o Consultor",
+          about_p1: "Especialista no mercado imobiliário de luxo nos bairros mais valorizados de <strong>Itapema, Balneário Camboriú e Florianópolis</strong>, atuo com foco absoluto em segurança jurídica, discrição e maximização de valorização patrimonial.",
+          about_p2: "Minha assessoria foi desenhada sob medida para atender clientes exigentes que buscam imóveis singulares ou oportunidades estratégicas de investimento no litoral catarinense:",
+          aud1: "Investidores Nacionais e Estrangeiros",
+          aud2: "Empresários e Industriais",
+          aud3: "Médicos, Dentistas e Advogados",
+          aud4: "Produtores Rurais",
+          aud5: "Atletas e Influenciadores",
+          serv_eyebrow: "Assessoria Completa",
+          serv_title: "Serviços Imobiliários Exclusivos",
+          serv_subtitle: "Soluções personalizadas de ponta a ponta para compradores, investidores e proprietários.",
+          s1_title: "Compra e Venda de Alto Padrão",
+          s1_desc: "Intermediação estratégica e confidencial das melhores residências, coberturas e lançamentos frente mar.",
+          s2_title: "Captação para Proprietários",
+          s2_desc: "Divulgação qualificada e direcionada a compradores de alto poder aquisitivo para vender seu imóvel com agilidade e valor justo.",
+          s3_title: "Avaliação Estratégica de Mercado",
+          s3_desc: "Precificação técnica baseada em dados reais de valorização, padrão construtivo e liquidez por bairro.",
+          s4_title: "Consultoria para Investidores",
+          s4_desc: "Análise de rentabilidade, oportunidades em pré-lançamentos e diversificação patrimonial segura no litoral.",
+          s5_title: "Financiamento e Documentação",
+          s5_desc: "Suporte completo na aprovação de crédito, análise documental e acompanhamento até a escritura definitiva.",
+          s6_title: "Agendamento de Visitas VIP",
+          s6_desc: "Visitas presenciais ou por vídeo ao vivo, organizadas de segunda a domingo no horário mais conveniente para você.",
+          cont_eyebrow: "Atendimento Direto e Exclusivo",
+          cont_title: "Pronto para Encontrar Seu Próximo Imóvel?",
+          cont_subtitle: "Entre em contato agora para receber informações detalhadas, tabelas de lançamento ou agendar uma visita privativa.",
+          cont_wpp_label: "WhatsApp Comercial",
+          cont_hr_label: "Horário de Atendimento",
+          cont_hr_val: "Segunda-feira a Domingo, das 08h00 às 20h00",
+          cont_area_label: "Áreas de Atuação",
+          cont_area_val: "Bairros de alto padrão em Itapema, Balneário Camboriú e Florianópolis – SC",
+          cont_panel_title: "Atendimento Personalizado",
+          cont_panel_desc: "Seja para comprar, investir ou anunciar seu imóvel com exclusividade, preencha seus dados e receba retorno rápido.",
+          footer_text: "<strong>Hélio Dizaró</strong> — Consultor Imobiliário Especialista | <strong>CRECI-SC 112987</strong><br>Itapema • Balneário Camboriú • Florianópolis | Atendimento todos os dias das 8h às 20h"
+        },
+        en: {
+          brand_creci: "Real Estate Advisor • CRECI-SC 112987",
+          nav_inicio: "Home",
+          nav_imoveis: "Properties",
+          nav_sobre: "About",
+          nav_servicos: "Services",
+          nav_contato: "Contact",
+          cta_falar: "Talk to Advisor",
+          cta_agendar: "Schedule Visit",
+          cta_interesse: "I'm Interested",
+          cta_interesse_arrow: "I'm Interested &rarr;",
+          cta_falar_arrow: "Talk to Advisor &rarr;",
+          cta_agendar_arrow: "Schedule Visit &rarr;",
+          hero_badge: "High-End • Santa Catarina Coast",
+          hero_title: "Exclusive Properties in <span>Itapema, Balneário Camboriú & Florianópolis</span>",
+          hero_text: "Strategic, discreet, and secure real estate advisory with <strong>Hélio Dizaró (CRECI-SC 112987)</strong>. Connecting investors and discerning buyers to the finest beachfront opportunities and luxury developments.",
+          stat1_desc: "Certified & secure brokerage",
+          stat2_title: "Mon to Sun • 8am to 8pm",
+          stat2_desc: "Exclusive service every day",
+          stat3_title: "3 Luxury Hubs",
+          stat3_desc: "Itapema, BC & Florianópolis",
+          card_corretor_nome: "Hélio Dizaró • Senior Advisor",
+          card_corretor_badge: "VIP Service",
+          offer_tag: "Exclusive Oceanfront Launch • Itapema – SC",
+          offer_title: "Your Private Resort on the Santa Catarina Coast",
+          offer_desc: "Located directly on the beachfront in one of Brazil's fastest-appreciating regions, this development delivers complete private resort infrastructure with privacy, sophistication, and strong ROI.",
+          offer_box_title: "Special Offer: 20% Off for Cash Payment",
+          offer_box_sub: "Exclusive pre-launch terms to secure priority pricing and select units.",
+          offer_box_inst: "120-month installment plan with an accessible down payment tailored to your budget.",
+          prop_eyebrow: "Curated Portfolio",
+          prop_title: "Featured Properties",
+          prop_subtitle: "Unique opportunities handpicked for luxury living and solid asset appreciation.",
+          p1_badge: "Oceanfront • 360° View",
+          p1_loc: "Meia Praia • Itapema – SC",
+          p1_title: "Contemporary Oceanfront Residence with Warm Wood Design",
+          p1_spec1: "3 Suites (3 Bedrooms)",
+          p1_spec2: "290 m² Private Area",
+          p1_spec3: "360° Ocean View",
+          p1_desc: "Modern architectural project featuring refined wood finishes, spacious integrated living areas, and a prime beachfront location with panoramic 360-degree ocean views.",
+          p2_badge: "Gated Community • Furnished",
+          p2_loc: "Santa Catarina Coast • Luxury Gated Community",
+          p2_title: "Futuristic Mansion Integrated with Nature",
+          p2_spec1: "4 Suites (4 Bedrooms)",
+          p2_spec2: "350 m² • 2 Floors",
+          p2_spec3: "Olympic Pool & Jacuzzi",
+          p2_desc: "Bold futuristic residence, fully furnished, inside a high-security gated community. Features direct beach views, complete gourmet area, large Olympic-size pool, and hydromassage.",
+          about_eyebrow: "About the Advisor",
+          about_p1: "Specialist in the luxury real estate market across the most prestigious neighborhoods of <strong>Itapema, Balneário Camboriú, and Florianópolis</strong>, focused on legal security, discretion, and wealth appreciation.",
+          about_p2: "My advisory is tailored for discerning clients seeking singular properties or strategic investment opportunities on the Santa Catarina coast:",
+          aud1: "Domestic & Foreign Investors",
+          aud2: "Entrepreneurs & Industrialists",
+          aud3: "Doctors, Dentists & Lawyers",
+          aud4: "Agribusiness Producers",
+          aud5: "Athletes & Influencers",
+          serv_eyebrow: "Full Advisory",
+          serv_title: "Exclusive Real Estate Services",
+          serv_subtitle: "End-to-end tailored solutions for buyers, investors, and property owners.",
+          s1_title: "Luxury Buying & Selling",
+          s1_desc: "Strategic and confidential brokerage of the finest beachfront residences, penthouses, and new launches.",
+          s2_title: "Owner Property Listing",
+          s2_desc: "Targeted marketing to high-net-worth buyers to sell your property quickly and at fair market value.",
+          s3_title: "Strategic Market Valuation",
+          s3_desc: "Technical pricing backed by real appreciation data, construction standards, and neighborhood liquidity.",
+          s4_title: "Investor Consulting",
+          s4_desc: "Yield analysis, pre-launch opportunities, and secure coastal portfolio diversification.",
+          s5_title: "Financing & Documentation",
+          s5_desc: "Full support with credit approval, legal due diligence, and deed closing.",
+          s6_title: "VIP Property Tours",
+          s6_desc: "In-person or live video tours arranged Monday through Sunday at your preferred time.",
+          cont_eyebrow: "Direct & Exclusive Service",
+          cont_title: "Ready to Find Your Next Property?",
+          cont_subtitle: "Contact us now to receive detailed brochures, launch price tables, or schedule a private tour.",
+          cont_wpp_label: "Business WhatsApp",
+          cont_hr_label: "Business Hours",
+          cont_hr_val: "Monday to Sunday, from 08:00 AM to 08:00 PM",
+          cont_area_label: "Service Areas",
+          cont_area_val: "Prime luxury neighborhoods in Itapema, Balneário Camboriú & Florianópolis – SC",
+          cont_panel_title: "Personalized Service",
+          cont_panel_desc: "Whether buying, investing, or listing your property exclusively, submit your details for a prompt response.",
+          footer_text: "<strong>Hélio Dizaró</strong> — Senior Real Estate Advisor | <strong>CRECI-SC 112987</strong><br>Itapema • Balneário Camboriú • Florianópolis | Open daily from 8am to 8pm"
+        },
+        es: {
+          brand_creci: "Asesor Inmobiliario • CRECI-SC 112987",
+          nav_inicio: "Inicio",
+          nav_imoveis: "Propiedades",
+          nav_sobre: "Sobre Mí",
+          nav_servicos: "Servicios",
+          nav_contato: "Contacto",
+          cta_falar: "Hablar con Asesor",
+          cta_agendar: "Agendar Visita",
+          cta_interesse: "Me Interesa",
+          cta_interesse_arrow: "Me Interesa &rarr;",
+          cta_falar_arrow: "Hablar con Asesor &rarr;",
+          cta_agendar_arrow: "Agendar Visita &rarr;",
+          hero_badge: "Alto Nivel • Litoral Catarinense",
+          hero_title: "Propiedades Exclusivas en <span>Itapema, Balneário Camboriú y Florianópolis</span>",
+          hero_text: "Asesoría inmobiliaria estratégica, discreta y segura con <strong>Hélio Dizaró (CRECI-SC 112987)</strong>. Conectamos a inversores y compradores exigentes con las mejores oportunidades frente al mar y proyectos de lujo.",
+          stat1_desc: "Gestión certificada y segura",
+          stat2_title: "Lun a Dom • 8h a 20h",
+          stat2_desc: "Atención exclusiva todos los días",
+          stat3_title: "3 Polos de Lujo",
+          stat3_desc: "Itapema, BC y Florianópolis",
+          card_corretor_nome: "Hélio Dizaró • Asesor Especialista",
+          card_corretor_badge: "Atención VIP",
+          offer_tag: "Lanzamiento Exclusivo Frente al Mar • Itapema – SC",
+          offer_title: "Su Resort Privado en el Litoral Catarinense",
+          offer_desc: "Ubicado directamente frente al mar en una de las zonas de mayor valorización de Brasil, este proyecto ofrece infraestructura completa de resort privado con privacidad, sofisticación y alta rentabilidad.",
+          offer_box_title: "Condición Especial: 20% de Descuento al Contado",
+          offer_box_sub: "Condiciones exclusivas de prelanzamiento para asegurar lista de precios y unidades seleccionadas.",
+          offer_box_inst: "Financiación en hasta 120 meses con entrada accesible a su medida.",
+          prop_eyebrow: "Portafolio Seleccionado",
+          prop_title: "Propiedades Destacadas",
+          prop_subtitle: "Oportunidades únicas seleccionadas para vivir con alto nivel y sólida valorización patrimonial.",
+          p1_badge: "Frente al Mar • Vista 360°",
+          p1_loc: "Meia Praia • Itapema – SC",
+          p1_title: "Residencia Frente al Mar Contemporánea con Diseño en Madera",
+          p1_spec1: "3 Suites (3 Habitaciones)",
+          p1_spec2: "290 m² Privativos",
+          p1_spec3: "Vista 360° al Mar",
+          p1_desc: "Proyecto moderno con acabados en madera sofisticados, amplios espacios integrados y ubicación privilegiada frente al mar con vista panorámica de 360 grados.",
+          p2_badge: "Condominio Cerrado • Amoblada",
+          p2_loc: "Litoral Catarinense • Condominio de Alto Nivel",
+          p2_title: "Mansión Futurista Integrada a la Naturaleza",
+          p2_spec1: "4 Suites (4 Habitaciones)",
+          p2_spec2: "350 m² • 2 Plantas",
+          p2_spec3: "Piscina Olímpica e Hidro",
+          p2_desc: "Propiedad moderna y futurista, totalmente amoblada, en condominio de máxima seguridad. Cuenta con vista directa a la playa, área gourmet completa, amplia piscina olímpica e hidromasaje.",
+          about_eyebrow: "Sobre el Asesor",
+          about_p1: "Especialista en el mercado inmobiliario de lujo en los barrios más exclusivos de <strong>Itapema, Balneário Camboriú y Florianópolis</strong>, con enfoque absoluto en seguridad jurídica, discreción y valorización patrimonial.",
+          about_p2: "Mi asesoría fue diseñada a medida para clientes exigentes que buscan propiedades singulares u oportunidades estratégicas de inversión en el litoral:",
+          aud1: "Inversores Nacionales y Extranjeros",
+          aud2: "Empresarios e Industriales",
+          aud3: "Médicos, Odontólogos y Abogados",
+          aud4: "Productores Rurales",
+          aud5: "Atletas e Influencers",
+          serv_eyebrow: "Asesoría Integral",
+          serv_title: "Servicios Inmobiliarios Exclusivos",
+          serv_subtitle: "Soluciones personalizadas de principio a fin para compradores, inversores y propietarios.",
+          s1_title: "Compra y Venta de Alto Nivel",
+          s1_desc: "Intermediación estratégica y confidencial de las mejores residencias, penthouses y lanzamientos frente al mar.",
+          s2_title: "Captación para Propietarios",
+          s2_desc: "Difusión calificada dirigida a compradores de alto poder adquisitivo para vender su propiedad con agilidad y valor justo.",
+          s3_title: "Tasación Estratégica de Mercado",
+          s3_desc: "Valoración técnica basada en datos reales de plusvalía, estándar constructivo y liquidez por zona.",
+          s4_title: "Consultoría para Inversores",
+          s4_desc: "Análisis de rentabilidad, oportunidades en prelanzamiento y diversificación patrimonial segura.",
+          s5_title: "Financiación y Documentación",
+          s5_desc: "Soporte completo en aprobación crediticia, análisis documental y acompañamiento hasta la escritura.",
+          s6_title: "Visitas VIP Programadas",
+          s6_desc: "Visitas presenciales o por videollamada en vivo, de lunes a domingo en el horario de su preferencia.",
+          cont_eyebrow: "Atención Directa y Exclusiva",
+          cont_title: "¿Listo para Encontrar Su Próxima Propiedad?",
+          cont_subtitle: "Contáctenos ahora para recibir información detallada, tablas de lanzamiento o agendar una visita privada.",
+          cont_wpp_label: "WhatsApp Comercial",
+          cont_hr_label: "Horario de Atención",
+          cont_hr_val: "Lunes a Domingo, de 08:00 a 20:00 hs",
+          cont_area_label: "Zonas de Cobertura",
+          cont_area_val: "Barrios exclusivos en Itapema, Balneário Camboriú y Florianópolis – SC",
+          cont_panel_title: "Atención Personalizada",
+          cont_panel_desc: "Ya sea para comprar, invertir o anunciar su propiedad con exclusividad, envíe sus datos para una respuesta rápida.",
+          footer_text: "<strong>Hélio Dizaró</strong> — Asesor Inmobiliario Especialista | <strong>CRECI-SC 112987</strong><br>Itapema • Balneário Camboriú • Florianópolis | Atención todos los días de 8h a 20h"
+        },
+        ar: {
+          brand_creci: "مستشار عقاري • CRECI-SC 112987",
+          nav_inicio: "الرئيسية",
+          nav_imoveis: "العقارات",
+          nav_sobre: "من أنا",
+          nav_servicos: "الخدمات",
+          nav_contato: "اتصل بنا",
+          cta_falar: "تحدث مع المستشار",
+          cta_agendar: "حجز زيارة",
+          cta_interesse: "أنا مهتم",
+          cta_interesse_arrow: "أنا مهتم &larr;",
+          cta_falar_arrow: "تحدث مع المستشار &larr;",
+          cta_agendar_arrow: "حجز زيارة &larr;",
+          hero_badge: "عقارات فاخرة • ساحل سانتا كاتارينا",
+          hero_title: "عقارات حصرية في <span>إيتابيما، بالنياريو كامبوريو وفلوريانوبوليس</span>",
+          hero_text: "استشارات عقارية استراتيجية وآمنة وبسرية تامة مع <strong>هيليو ديزارو (CRECI-SC 112987)</strong>. نربط المستثمرين والمشترين المميزين بأفضل الفرص على البحر والمشاريع الفاخرة.",
+          stat1_desc: "وساطة معتمدة وآمنة",
+          stat2_title: "الاثنين للأحد • 8ص - 8م",
+          stat2_desc: "خدمة حصرية طوال الأسبوع",
+          stat3_title: "3 مراكز فاخرة",
+          stat3_desc: "إيتابيما، بالنياريو وفلوريانوبوليس",
+          card_corretor_nome: "هيليو ديزارو • مستشار عقاري خبير",
+          card_corretor_badge: "خدمة VIP",
+          offer_tag: "إطلاق حصري على البحر • إيتابيما – SC",
+          offer_title: "منتجعك الخاص على ساحل سانتا كاتارينا",
+          offer_desc: "يقع مباشرة على شاطئ البحر في واحدة من أسرع المناطق نمواً في البرازيل، ويوفر بنية تحتية متكاملة لمنتجع خاص مع الخصوصية والفخامة وعائد استثماري مرتفع.",
+          offer_box_title: "عرض خاص: خصم 20% للدفع النقدي",
+          offer_box_sub: "شروط حصرية قبل الإطلاق لضمان الأسعار التفضيلية والوحدات المختارة.",
+          offer_box_inst: "تقسيط على 120 شهراً مع دفعة أولى ميسرة تناسب ميزانيتك.",
+          prop_eyebrow: "محفظة مختارة",
+          prop_title: "عقارات مميزة",
+          prop_subtitle: "فرص فريدة مختارة للسكن الفاخر ونمو الأصول العقارية بشكل مستدام.",
+          p1_badge: "مباشرة على البحر • إطلالة 360°",
+          p1_loc: "ميا برايا • إيتابيما – SC",
+          p1_title: "شقة عصرية على البحر بتصميم خشبي أنيق",
+          p1_spec1: "3 أجنحة (3 غرف نوم)",
+          p1_spec2: "290 م² مساحة خاصة",
+          p1_spec3: "إطلالة 360° على البحر",
+          p1_desc: "تصميم حديث بتشطيبات خشبية راقية ومساحات واسعة متكاملة وموقع متميز أمام البحر مباشرة مع إطلالة بانورامية 360 درجة.",
+          p2_badge: "مجمع سكني مغلق • مفروشة",
+          p2_loc: "ساحل سانتا كاتارينا • مجمع فاخر",
+          p2_title: "فيلا مستقبلية مندمجة مع الطبيعة",
+          p2_spec1: "4 أجنحة (4 غرف نوم)",
+          p2_spec2: "350 م² • طابقان",
+          p2_spec3: "مسبح أولمبي وجاكوزي",
+          p2_desc: "عقار حديث ومستقبلي مفروش بالكامل داخل مجمع سكني بأعلى درجات الأمان، مع إطلالة مباشرة على الشاطئ ومنطقة ضيافة ومسبح أولمبي واسع وجاكوزي.",
+          about_eyebrow: "عن المستشار",
+          about_p1: "متخصص في سوق العقارات الفاخرة في أرقى أحياء <strong>إيتابيما وبالنياريو كامبوريو وفلوريانوبوليس</strong>، مع تركيز كامل على الأمان القانوني والسرية وتعظيم قيمة الأصول.",
+          about_p2: "تم تصميم استشاراتي خصيصاً لخدمة العملاء المميزين الباحثين عن عقارات فريدة أو فرص استثمارية استراتيجية على الساحل:",
+          aud1: "المستثمرون المحليون والأجانب",
+          aud2: "رجال الأعمال والصناعيون",
+          aud3: "الأطباء وأطباء الأسنان والمحامون",
+          aud4: "منتجو القطاع الزراعي",
+          aud5: "الرياضيون والمؤثرون",
+          serv_eyebrow: "استشارات شاملة",
+          serv_title: "خدمات عقارية حصرية",
+          serv_subtitle: "حلول مخصصة من البداية إلى النهاية للمشترين والمستثمرين والملاك.",
+          s1_title: "بيع وشراء العقارات الفاخرة",
+          s1_desc: "وساطة استراتيجية وسرية لأفضل المساكن والبنتهاوس والمشاريع الجديدة على البحر.",
+          s2_title: "تسويق عقارات الملاك",
+          s2_desc: "ترويج موجه لنخبة المشترين لبيع عقارك بسرعة وبالسعر العادل.",
+          s3_title: "تقييم استراتيجي للسوق",
+          s3_desc: "تسعير تقني مبني على بيانات حقيقية لنمو الأسعار ومعايير البناء والسيولة.",
+          s4_title: "استشارات للمستثمرين",
+          s4_desc: "تحليل العائد الاستثماري وفرص ما قبل الإطلاق وتنويع المحفظة العقارية بأمان.",
+          s5_title: "التمويل والوثائق القانونية",
+          s5_desc: "دعم كامل في الموافقات الائتمانية وفحص الوثائق حتى تسجيل الملكية النهائي.",
+          s6_title: "حجز زيارات VIP",
+          s6_desc: "زيارات حضورية أو عبر الفيديو المباشر، يومياً من الاثنين إلى الأحد في الوقت الذي يناسبك.",
+          cont_eyebrow: "تواصل مباشر وحصري",
+          cont_title: "هل أنت مستعد للعثور على عقارك القادم؟",
+          cont_subtitle: "تواصل معنا الآن للحصول على التفاصيل الكاملة وجداول الأسعار أو لحجز زيارة خاصة.",
+          cont_wpp_label: "واتساب الأعمال",
+          cont_hr_label: "ساعات العمل",
+          cont_hr_val: "من الاثنين إلى الأحد، من 08:00 صباحاً حتى 08:00 مساءً",
+          cont_area_label: "مناطق الخدمة",
+          cont_area_val: "الأحياء الراقية في إيتابيما، بالنياريو كامبوريو وفلوريانوبوليس – SC",
+          cont_panel_title: "خدمة مخصصة",
+          cont_panel_desc: "سواء للشراء أو الاستثمار أو عرض عقارك حصرياً، أرسل بياناتك للحصول على رد سريع.",
+          footer_text: "<strong>هيليو ديزارو</strong> — مستشار عقاري خبير | <strong>CRECI-SC 112987</strong><br>إيتابيما • بالنياريو كامبوريو • فلوريانوبوليس | خدمة يومية من 8 صباحاً حتى 8 مساءً"
+        }
+      };
+
+      function applyLanguage(lang) {
+        const currentLang = translations[lang] ? lang : "pt";
+        const dict = translations[currentLang];
+
+        document.documentElement.lang = currentLang === "pt" ? "pt-BR" : currentLang;
+        document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) {
+            el.innerHTML = dict[key];
+          }
+        });
+
+        document.querySelectorAll(".lang-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === currentLang);
+        });
+
+        try {
+          localStorage.setItem("site_lang", currentLang);
+        } catch (e) {}
+      }
+
+      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const clickedLang = btn.getAttribute("data-lang");
+          const activeLang = localStorage.getItem("site_lang") || "pt";
+          const nextLang = activeLang === clickedLang ? "pt" : clickedLang;
+          applyLanguage(nextLang);
+        });
+      });
+
+      const savedLang = (function () {
+        try {
+          return localStorage.getItem("site_lang") || "pt";
+        } catch (e) {
+          return "pt";
+        }
+      })();
+      if (savedLang !== "pt") {
+        applyLanguage(savedLang);
+      }
+
+      const menuToggle = document.getElementById("menuToggle");
+      const navMobile = document.getElementById("navMobile");
+      const mobileLinks = navMobile.querySelectorAll("a");
+      const desktopLinks = document.querySelectorAll(".nav-desktop .nav-link");
+      const sections = document.querySelectorAll("section[id]");
+
+      menuToggle.addEventListener("click", function () {
+        const isOpen = navMobile.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      mobileLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          navMobile.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      function updateActiveNav() {
+        const scrollPos = window.scrollY + 120;
+        sections.forEach(function (section) {
+          const top = section.offsetTop;
+          const height = section.offsetHeight;
+          const id = section.getAttribute("id");
+
+          if (scrollPos >= top && scrollPos < top + height) {
+            desktopLinks.forEach(function (link) {
+              link.classList.remove("active");
+              if (link.getAttribute("href") === "#" + id) {
+                link.classList.add("active");
+              }
+            });
+          }
+        });
+      }
+
+      window.addEventListener("scroll", updateActiveNav, { passive: true });
+      updateActiveNav();
+
+      const revealElements = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+
+        revealElements.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        revealElements.forEach(function (el) {
+          el.classList.add("visible");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

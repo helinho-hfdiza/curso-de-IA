@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atendimento Exclusivo | Hélio Dizaró — CRECI-SC 112987</title>
+  <meta name="description" content="Solicite atendimento personalizado, agende uma visita VIP ou receba tabelas exclusivas com Hélio Dizaró.">
+  <style>
+    :root {
+      --navy: #0a192f;
+      --navy-light: #13294b;
+      --navy-deep: #06101f;
+      --emerald: #0e7c5b;
+      --emerald-hover: #0a6348;
+      --emerald-light: #e6f4ef;
+      --gold: #d4af37;
+      --gold-light: #f0d78c;
+      --gold-dark: #b08d22;
+      --bg-light: #f8f9fb;
+      --white: #ffffff;
+      --text-dark: #1a2433;
+      --text-muted: #526075;
+      --border-light: #dbe3ed;
+      --error: #c53030;
+      --error-bg: #fff5f5;
+      --shadow-sm: 0 4px 12px rgba(10, 25, 47, 0.06);
+      --shadow-md: 0 12px 30px rgba(10, 25, 47, 0.12);
+      --shadow-lg: 0 20px 50px rgba(10, 25, 47, 0.22);
+      --radius: 12px;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-dark);
+      background-color: var(--bg-light);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      line-height: 1.25;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 2px solid transparent;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .btn-emerald {
+      background-color: var(--emerald);
+      color: var(--white);
+      box-shadow: 0 6px 20px rgba(14, 124, 91, 0.3);
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background-color: var(--emerald-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(14, 124, 91, 0.4);
+    }
+
+    .btn-emerald:disabled {
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--navy-deep);
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    /* Fixed Header */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: rgba(10, 25, 47, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 78px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.5px;
+    }
+
+    .brand-creci {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      color: #dbe4f0;
+      font-size: 0.95rem;
+      font-weight: 500;
+      position: relative;
+      padding: 6px 0;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--gold);
+      transition: width 0.25s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-btn {
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lang-btn:hover {
+      background-color: rgba(212, 175, 55, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .lang-btn.active {
+      background-color: var(--gold);
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35);
+    }
+
+    .header-cta {
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 6px;
+      padding: 8px 10px;
+      cursor: pointer;
+      color: var(--gold-light);
+    }
+
+    .menu-toggle svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .nav-mobile {
+      display: none;
+      flex-direction: column;
+      background-color: var(--navy-deep);
+      padding: 16px 24px 24px;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      gap: 12px;
+    }
+
+    .nav-mobile.open {
+      display: flex;
+    }
+
+    .nav-mobile .nav-link {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 1.05rem;
+    }
+
+    .nav-mobile-lang {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    /* Page Banner */
+    .page-banner {
+      padding: 132px 0 64px;
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 60%, var(--navy-light) 100%);
+      color: var(--white);
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .banner-badge {
+      display: inline-block;
+      background-color: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-light);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .page-banner h1 {
+      font-size: 2.55rem;
+      max-width: 820px;
+      margin: 0 auto 16px;
+      color: var(--white);
+    }
+
+    .page-banner h1 span {
+      color: var(--gold);
+    }
+
+    .page-banner p {
+      max-width: 680px;
+      margin: 0 auto;
+      color: #cbd5e1;
+      font-size: 1.08rem;
+    }
+
+    /* Main Content — Centralizado */
+    .form-section {
+      flex: 1;
+      padding: 64px 0 88px;
+    }
+
+    .form-layout {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .card-box {
+      background-color: var(--white);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+      border-top: 5px solid var(--emerald);
+      width: 100%;
+    }
+
+    .form-title {
+      font-size: 1.65rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .form-subtitle {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .required-mark {
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-light);
+      background-color: #fbfcfe;
+      color: var(--text-dark);
+      font-size: 0.98rem;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--emerald);
+      background-color: var(--white);
+      box-shadow: 0 0 0 4px rgba(14, 124, 91, 0.12);
+    }
+
+    .form-control.invalid {
+      border-color: var(--error);
+      background-color: var(--error-bg);
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .error-msg {
+      color: var(--error);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    .form-submit-wrap {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-privacy-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Side Info Panel */
+    .side-panel {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 36px 34px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      width: 100%;
+    }
+
+    .side-panel-tag {
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .side-panel h3 {
+      font-size: 1.55rem;
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+
+    .side-panel p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .side-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .side-list li {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .side-list strong {
+      color: var(--gold-light);
+      font-size: 0.92rem;
+    }
+
+    .side-list span {
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+
+    /* Confirmation Box */
+    .confirmation-box {
+      display: none;
+      background-color: var(--white);
+      border-radius: 16px;
+      padding: 44px 40px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-top: 6px solid var(--emerald);
+      text-align: center;
+      animation: fadeIn 0.45s ease;
+      width: 100%;
+    }
+
+    .confirmation-box.active {
+      display: block;
+    }
+
+    .confirm-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background-color: var(--emerald-light);
+      color: var(--emerald);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--emerald);
+    }
+
+    .confirm-icon svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    .confirm-status-pill {
+      display: inline-block;
+      background-color: var(--emerald-light);
+      color: var(--emerald-hover);
+      border: 1px solid var(--emerald);
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 14px;
+    }
+
+    .confirmation-box h2 {
+      font-size: 2rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .confirmation-message {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+
+    .summary-card {
+      background-color: var(--bg-light);
+      border: 1px solid var(--border-light);
+      border-inline-start: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 24px;
+      text-align: start;
+      margin-bottom: 30px;
+    }
+
+    .summary-card h3 {
+      font-size: 1.1rem;
+      color: var(--navy);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 0.95rem;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-label {
+      font-weight: 700;
+      color: var(--navy);
+      min-width: 150px;
+    }
+
+    .summary-value {
+      color: var(--text-dark);
+      text-align: end;
+      word-break: break-word;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--navy-deep);
+      color: #94a3b8;
+      padding: 28px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      font-size: 0.88rem;
+      margin-top: auto;
+    }
+
+    .footer strong {
+      color: var(--gold-light);
+    }
+
+    /* Responsive */
+    @media (max-width: 1060px) {
+      .nav-desktop,
+      .header-actions {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .page-banner {
+        padding: 112px 0 48px;
+      }
+
+      .page-banner h1 {
+        font-size: 1.9rem;
+      }
+
+      .form-grid,
+      .side-list {
+        grid-template-columns: 1fr;
+      }
+
+      .card-box,
+      .confirmation-box,
+      .side-panel {
+        padding: 28px 20px;
+      }
+
+      .summary-row {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .summary-value {
+        text-align: start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho Fixo -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-name">Hélio Dizaró</span>
+        <span class="brand-creci" data-i18n="brand_creci">Consultor Imobiliário • CRECI-SC 112987</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="index.html#inicio" class="nav-link" data-i18n="nav_inicio">Início</a>
+        <a href="index.html#imoveis" class="nav-link" data-i18n="nav_imoveis">Imóveis</a>
+        <a href="index.html#sobre" class="nav-link" data-i18n="nav_sobre">Sobre</a>
+        <a href="index.html#servicos" class="nav-link" data-i18n="nav_servicos">Serviços</a>
+        <a href="index.html#contato" class="nav-link" data-i18n="nav_contato">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switcher" aria-label="Selecionar idioma">
+          <button type="button" class="lang-btn" data-lang="en" title="English" aria-label="Translate to English">🇺🇸</button>
+          <button type="button" class="lang-btn" data-lang="es" title="Español" aria-label="Traducir al Español">🇪🇸</button>
+          <button type="button" class="lang-btn" data-lang="ar" title="العربية" aria-label="الترجمة إلى العربية">🇸🇦</button>
+        </div>
+        <a href="index.html" class="btn btn-gold header-cta" data-i18n="cta_falar">Falar com Corretor</a>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="nav-mobile" id="navMobile" aria-label="Navegação móvel">
+      <a href="index.html#inicio" class="nav-link" data-i18n="nav_inicio">Início</a>
+      <a href="index.html#imoveis" class="nav-link" data-i18n="nav_imoveis">Imóveis</a>
+      <a href="index.html#sobre" class="nav-link" data-i18n="nav_sobre">Sobre</a>
+      <a href="index.html#servicos" class="nav-link" data-i18n="nav_servicos">Serviços</a>
+      <a href="index.html#contato" class="nav-link" data-i18n="nav_contato">Contato</a>
+      <div class="nav-mobile-lang" aria-label="Selecionar idioma">
+        <button type="button" class="lang-btn" data-lang="en" title="English" aria-label="Translate to English">🇺🇸</button>
+        <button type="button" class="lang-btn" data-lang="es" title="Español" aria-label="Traducir al Español">🇪🇸</button>
+        <button type="button" class="lang-btn" data-lang="ar" title="العربية" aria-label="الترجمة إلى العربية">🇸🇦</button>
+      </div>
+      <a href="index.html" class="btn btn-gold" style="margin-top: 8px;" data-i18n="cta_voltar">Voltar para o Site</a>
+    </nav>
+  </header>
+
+  <!-- Título e Subtítulo de Boas-Vindas -->
+  <section class="page-banner">
+    <div class="container">
+      <span class="banner-badge" data-i18n="banner_badge">Atendimento VIP • Litoral Catarinense</span>
+      <h1 data-i18n="banner_title">Seu Próximo Imóvel ou Investimento de <span>Alto Padrão</span> Começa Aqui</h1>
+      <p data-i18n="banner_sub">
+        Conte o que você procura e receba uma curadoria personalizada com condições especiais em Itapema, Balneário Camboriú e Florianópolis.
+      </p>
+    </div>
+  </section>
+
+  <!-- Seção Principal do Formulário Centralizada -->
+  <main class="form-section">
+    <div class="container">
+      <div class="form-layout" id="formLayout">
+
+        <!-- Formulário -->
+        <div class="card-box" id="formContainer">
+          <h2 class="form-title" data-i18n="form_title">Solicitar Atendimento Exclusivo</h2>
+          <p class="form-subtitle" data-i18n="form_sub">
+            Preencha os campos abaixo (<span class="required-mark">*</span> obrigatórios) para que eu possa preparar as melhores opções para o seu perfil.
+          </p>
+
+          <form id="leadForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="nome"><span data-i18n="lbl_nome">Nome Completo</span> <span class="required-mark">*</span></label>
+                <input type="text" id="nome" name="nome" class="form-control" placeholder="Digite seu nome completo" data-i18n-placeholder="ph_nome" required>
+                <span class="error-msg" id="erro-nome" data-i18n="err_nome">Por favor, informe seu nome completo.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="email"><span data-i18n="lbl_email">E-mail</span> <span class="required-mark">*</span></label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="seuemail@exemplo.com" data-i18n-placeholder="ph_email" required>
+                <span class="error-msg" id="erro-email" data-i18n="err_email">Por favor, informe um e-mail válido.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="whatsapp"><span data-i18n="lbl_wpp">WhatsApp</span> <span class="required-mark">*</span></label>
+                <input type="tel" id="whatsapp" name="whatsapp" class="form-control" placeholder="(00) 00000-0000" required>
+                <span class="error-msg" id="erro-whatsapp" data-i18n="err_wpp">Por favor, informe um número de WhatsApp válido (com DDD).</span>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="objetivo"><span data-i18n="lbl_obj">Objetivo</span> <span class="required-mark">*</span></label>
+                <select id="objetivo" name="objetivo" class="form-control" required>
+                  <option value="" data-i18n="opt_obj_0">Selecione seu objetivo...</option>
+                  <option value="Comprar imóvel para moradia" data-i18n="opt_obj_1">Comprar imóvel para moradia</option>
+                  <option value="Investir no litoral catarinense" data-i18n="opt_obj_2">Investir no litoral catarinense</option>
+                  <option value="Agendar visita VIP" data-i18n="opt_obj_3">Agendar visita VIP</option>
+                  <option value="Receber tabela e condições especiais" data-i18n="opt_obj_4">Receber tabela e condições especiais</option>
+                  <option value="Vender ou avaliar meu imóvel" data-i18n="opt_obj_5">Vender ou avaliar meu imóvel</option>
+                  <option value="Consultoria em financiamento / documentação" data-i18n="opt_obj_6">Consultoria em financiamento / documentação</option>
+                </select>
+                <span class="error-msg" id="erro-objetivo" data-i18n="err_obj">Por favor, selecione o seu objetivo.</span>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="imovel"><span data-i18n="lbl_imovel">Imóvel de Interesse</span> <span class="required-mark">*</span></label>
+                <select id="imovel" name="imovel" class="form-control" required>
+                  <option value="" data-i18n="opt_imo_0">Selecione o imóvel ou opção desejada...</option>
+                  <option value="Lançamento Exclusivo Beira-Mar em Itapema – SC (20% OFF à vista)" data-i18n="opt_imo_1">Lançamento Exclusivo Beira-Mar em Itapema – SC (20% OFF à vista)</option>
+                  <option value="Residência Frente Mar Contemporânea – Meia Praia, Itapema (R$ 3.900.000,00)" data-i18n="opt_imo_2">Residência Frente Mar Contemporânea – Meia Praia, Itapema (R$ 3.900.000,00)</option>
+                  <option value="Mansão Futurista Integrada à Natureza – Condomínio Fechado (R$ 5.000.000,00)" data-i18n="opt_imo_3">Mansão Futurista Integrada à Natureza – Condomínio Fechado (R$ 5.000.000,00)</option>
+                  <option value="Outros Imóveis em Itapema, Balneário Camboriú ou Florianópolis" data-i18n="opt_imo_4">Outros Imóveis em Itapema, Balneário Camboriú ou Florianópolis</option>
+                  <option value="Avaliação / Captação de Imóvel (Sou Proprietário)" data-i18n="opt_imo_5">Avaliação / Captação de Imóvel (Sou Proprietário)</option>
+                </select>
+                <span class="error-msg" id="erro-imovel" data-i18n="err_imovel">Por favor, selecione um imóvel ou opção de interesse.</span>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="observacoes" data-i18n="lbl_obs">Observações (opcional)</label>
+                <textarea id="observacoes" name="observacoes" class="form-control" placeholder="Informe preferências de bairro, melhor horário para contato, forma de pagamento ou dúvidas específicas..." data-i18n-placeholder="ph_obs"></textarea>
+              </div>
+            </div>
+
+            <div class="form-submit-wrap">
+              <button type="submit" id="btnEnviar" class="btn btn-emerald" style="width: 100%; font-size: 1.08rem;" data-i18n="btn_enviar">
+                Enviar Solicitação
+              </button>
+              <p class="form-privacy-note" data-i18n="privacy_note">
+                Atendimento sigiloso e direto com Hélio Dizaró • CRECI-SC 112987.
+              </p>
+            </div>
+          </form>
+        </div>
+
+        <!-- Caixa Elegante de Confirmação (oculta inicialmente) -->
+        <div class="confirmation-box" id="confirmationBox" role="region" aria-live="polite">
+          <div class="confirm-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <span class="confirm-status-pill" data-i18n="conf_badge">Enviado com sucesso</span>
+          <h2 data-i18n="conf_title">Enviado com sucesso!</h2>
+          <p class="confirmation-message" data-i18n="conf_msg">
+            Obrigado pelo seu contato! Seus dados foram registrados com total discrição. Em breve, <strong>Hélio Dizaró (CRECI-SC 112987)</strong> entrará em contato pelo WhatsApp informado para oferecer um atendimento personalizado.
+          </p>
+
+          <div class="summary-card">
+            <h3 data-i18n="conf_summary">Resumo da sua Solicitação</h3>
+            <div class="summary-row">
+              <span class="summary-label" data-i18n="sum_nome">Nome Completo:</span>
+              <span class="summary-value" id="resumo-nome"></span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label" data-i18n="sum_email">E-mail:</span>
+              <span class="summary-value" id="resumo-email"></span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label" data-i18n="sum_wpp">WhatsApp:</span>
+              <span class="summary-value" id="resumo-whatsapp"></span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label" data-i18n="sum_obj">Objetivo:</span>
+              <span class="summary-value" id="resumo-objetivo"></span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label" data-i18n="sum_imovel">Imóvel de Interesse:</span>
+              <span class="summary-value" id="resumo-imovel"></span>
+            </div>
+            <div class="summary-row" id="resumo-obs-row">
+              <span class="summary-label" data-i18n="sum_obs">Observações:</span>
+              <span class="summary-value" id="resumo-observacoes"></span>
+            </div>
+          </div>
+
+          <a href="index.html" class="btn btn-gold" data-i18n="cta_voltar">Voltar para o Site</a>
+        </div>
+
+        <!-- Painel de Credibilidade -->
+        <aside class="side-panel">
+          <span class="side-panel-tag" data-i18n="side_tag">Consultoria Especializada</span>
+          <h3>Hélio Dizaró</h3>
+          <p data-i18n="side_desc">
+            Atendimento consultivo para investidores, empresários, profissionais liberais e compradores exigentes que buscam segurança jurídica e rentabilidade no litoral catarinense.
+          </p>
+          <ul class="side-list">
+            <li>
+              <strong data-i18n="side_reg">Registro Profissional</strong>
+              <span>CRECI-SC 112987</span>
+            </li>
+            <li>
+              <strong data-i18n="side_wpp">WhatsApp Direto</strong>
+              <span>(47) 98413-5176</span>
+            </li>
+            <li>
+              <strong data-i18n="side_hr_lbl">Horário de Atendimento</strong>
+              <span data-i18n="side_hr_val">Segunda a Domingo, das 08h00 às 20h00</span>
+            </li>
+            <li>
+              <strong data-i18n="side_area_lbl">Região de Atuação</strong>
+              <span data-i18n="side_area_val">Itapema, Balneário Camboriú e Florianópolis – SC</span>
+            </li>
+          </ul>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p data-i18n="footer_text">
+        <strong>Hélio Dizaró</strong> — Consultor Imobiliário Especialista | <strong>CRECI-SC 112987</strong><br>
+        Itapema • Balneário Camboriú • Florianópolis | Atendimento todos os dias das 8h às 20h
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Cole aqui a URL gerada na implantação do Google Apps Script (terminando com /exec)
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9hM5qr2fp-Ne6AglQM6x6C9o1FfIfyUhQqjnlaWMOpXyVTCj_XuVn3QZvJcdtxinm/exec";
+
+      const translations = {
+        pt: {
+          brand_creci: "Consultor Imobiliário • CRECI-SC 112987",
+          nav_inicio: "Início",
+          nav_imoveis: "Imóveis",
+          nav_sobre: "Sobre",
+          nav_servicos: "Serviços",
+          nav_contato: "Contato",
+          cta_falar: "Falar com Corretor",
+          cta_voltar: "Voltar para o Site",
+          banner_badge: "Atendimento VIP • Litoral Catarinense",
+          banner_title: "Seu Próximo Imóvel ou Investimento de <span>Alto Padrão</span> Começa Aqui",
+          banner_sub: "Conte o que você procura e receba uma curadoria personalizada com condições especiais em Itapema, Balneário Camboriú e Florianópolis.",
+          form_title: "Solicitar Atendimento Exclusivo",
+          form_sub: "Preencha os campos abaixo (<span class=\"required-mark\">*</span> obrigatórios) para que eu possa preparar as melhores opções para o seu perfil.",
+          lbl_nome: "Nome Completo",
+          ph_nome: "Digite seu nome completo",
+          err_nome: "Por favor, informe seu nome completo.",
+          lbl_email: "E-mail",
+          ph_email: "seuemail@exemplo.com",
+          err_email: "Por favor, informe um e-mail válido.",
+          lbl_wpp: "WhatsApp",
+          err_wpp: "Por favor, informe um número de WhatsApp válido (com DDD).",
+          lbl_obj: "Objetivo",
+          opt_obj_0: "Selecione seu objetivo...",
+          opt_obj_1: "Comprar imóvel para moradia",
+          opt_obj_2: "Investir no litoral catarinense",
+          opt_obj_3: "Agendar visita VIP",
+          opt_obj_4: "Receber tabela e condições especiais",
+          opt_obj_5: "Vender ou avaliar meu imóvel",
+          opt_obj_6: "Consultoria em financiamento / documentação",
+          err_obj: "Por favor, selecione o seu objetivo.",
+          lbl_imovel: "Imóvel de Interesse",
+          opt_imo_0: "Selecione o imóvel ou opção desejada...",
+          opt_imo_1: "Lançamento Exclusivo Beira-Mar em Itapema – SC (20% OFF à vista)",
+          opt_imo_2: "Residência Frente Mar Contemporânea – Meia Praia, Itapema (R$ 3.900.000,00)",
+          opt_imo_3: "Mansão Futurista Integrada à Natureza – Condomínio Fechado (R$ 5.000.000,00)",
+          opt_imo_4: "Outros Imóveis em Itapema, Balneário Camboriú ou Florianópolis",
+          opt_imo_5: "Avaliação / Captação de Imóvel (Sou Proprietário)",
+          err_imovel: "Por favor, selecione um imóvel ou opção de interesse.",
+          lbl_obs: "Observações (opcional)",
+          ph_obs: "Informe preferências de bairro, melhor horário para contato, forma de pagamento ou dúvidas específicas...",
+          btn_enviar: "Enviar Solicitação",
+          btn_enviando: "Enviando...",
+          privacy_note: "Atendimento sigiloso e direto com Hélio Dizaró • CRECI-SC 112987.",
+          conf_badge: "Enviado com sucesso",
+          conf_title: "Enviado com sucesso!",
+          conf_msg: "Obrigado pelo seu contato! Seus dados foram registrados com total discrição. Em breve, <strong>Hélio Dizaró (CRECI-SC 112987)</strong> entrará em contato pelo WhatsApp informado para oferecer um atendimento personalizado.",
+          conf_summary: "Resumo da sua Solicitação",
+          sum_nome: "Nome Completo:",
+          sum_email: "E-mail:",
+          sum_wpp: "WhatsApp:",
+          sum_obj: "Objetivo:",
+          sum_imovel: "Imóvel de Interesse:",
+          sum_obs: "Observações:",
+          side_tag: "Consultoria Especializada",
+          side_desc: "Atendimento consultivo para investidores, empresários, profissionais liberais e compradores exigentes que buscam segurança jurídica e rentabilidade no litoral catarinense.",
+          side_reg: "Registro Profissional",
+          side_wpp: "WhatsApp Direto",
+          side_hr_lbl: "Horário de Atendimento",
+          side_hr_val: "Segunda a Domingo, das 08h00 às 20h00",
+          side_area_lbl: "Região de Atuação",
+          side_area_val: "Itapema, Balneário Camboriú e Florianópolis – SC",
+          footer_text: "<strong>Hélio Dizaró</strong> — Consultor Imobiliário Especialista | <strong>CRECI-SC 112987</strong><br>Itapema • Balneário Camboriú • Florianópolis | Atendimento todos os dias das 8h às 20h",
+          send_error: "Não foi possível enviar sua solicitação no momento. Por favor, tente novamente."
+        },
+        en: {
+          brand_creci: "Real Estate Advisor • CRECI-SC 112987",
+          nav_inicio: "Home",
+          nav_imoveis: "Properties",
+          nav_sobre: "About",
+          nav_servicos: "Services",
+          nav_contato: "Contact",
+          cta_falar: "Talk to Advisor",
+          cta_voltar: "Back to Website",
+          banner_badge: "VIP Service • Santa Catarina Coast",
+          banner_title: "Your Next <span>High-End</span> Property or Investment Starts Here",
+          banner_sub: "Tell us what you are looking for and receive a personalized curation with special terms in Itapema, Balneário Camboriú, and Florianópolis.",
+          form_title: "Request Exclusive Service",
+          form_sub: "Fill in the fields below (<span class=\"required-mark\">*</span> required) so I can prepare the best options for your profile.",
+          lbl_nome: "Full Name",
+          ph_nome: "Enter your full name",
+          err_nome: "Please enter your full name.",
+          lbl_email: "Email",
+          ph_email: "youremail@example.com",
+          err_email: "Please enter a valid email address.",
+          lbl_wpp: "WhatsApp",
+          err_wpp: "Please enter a valid WhatsApp number.",
+          lbl_obj: "Objective",
+          opt_obj_0: "Select your objective...",
+          opt_obj_1: "Buy a property for living",
+          opt_obj_2: "Invest on the Santa Catarina coast",
+          opt_obj_3: "Schedule a VIP tour",
+          opt_obj_4: "Receive price table & special terms",
+          opt_obj_5: "Sell or appraise my property",
+          opt_obj_6: "Financing / legal documentation consulting",
+          err_obj: "Please select your objective.",
+          lbl_imovel: "Property of Interest",
+          opt_imo_0: "Select the property or desired option...",
+          opt_imo_1: "Exclusive Oceanfront Launch in Itapema – SC (20% OFF Cash)",
+          opt_imo_2: "Contemporary Oceanfront Residence – Meia Praia, Itapema (R$ 3,900,000.00)",
+          opt_imo_3: "Futuristic Mansion Integrated with Nature – Gated Community (R$ 5,000,000.00)",
+          opt_imo_4: "Other Properties in Itapema, Balneário Camboriú, or Florianópolis",
+          opt_imo_5: "Property Appraisal / Listing (I am an Owner)",
+          err_imovel: "Please select a property or option of interest.",
+          lbl_obs: "Notes (optional)",
+          ph_obs: "Share neighborhood preferences, best time to contact, payment method, or specific questions...",
+          btn_enviar: "Submit Request",
+          btn_enviando: "Sending...",
+          privacy_note: "Confidential and direct service with Hélio Dizaró • CRECI-SC 112987.",
+          conf_badge: "Sent successfully",
+          conf_title: "Sent successfully!",
+          conf_msg: "Thank you for reaching out! Your details have been recorded with complete discretion. Shortly, <strong>Hélio Dizaró (CRECI-SC 112987)</strong> will contact you via WhatsApp for personalized service.",
+          conf_summary: "Summary of Your Request",
+          sum_nome: "Full Name:",
+          sum_email: "Email:",
+          sum_wpp: "WhatsApp:",
+          sum_obj: "Objective:",
+          sum_imovel: "Property of Interest:",
+          sum_obs: "Notes:",
+          side_tag: "Specialized Advisory",
+          side_desc: "Consultative service for investors, entrepreneurs, professionals, and discerning buyers seeking legal security and profitability on the Santa Catarina coast.",
+          side_reg: "Professional License",
+          side_wpp: "Direct WhatsApp",
+          side_hr_lbl: "Business Hours",
+          side_hr_val: "Monday to Sunday, 08:00 AM to 08:00 PM",
+          side_area_lbl: "Service Areas",
+          side_area_val: "Itapema, Balneário Camboriú & Florianópolis – SC",
+          footer_text: "<strong>Hélio Dizaró</strong> — Senior Real Estate Advisor | <strong>CRECI-SC 112987</strong><br>Itapema • Balneário Camboriú • Florianópolis | Open daily from 8am to 8pm",
+          send_error: "Unable to send your request right now. Please try again."
+        },
+        es: {
+          brand_creci: "Asesor Inmobiliario • CRECI-SC 112987",
+          nav_inicio: "Inicio",
+          nav_imoveis: "Propiedades",
+          nav_sobre: "Sobre Mí",
+          nav_servicos: "Servicios",
+          nav_contato: "Contacto",
+          cta_falar: "Hablar con Asesor",
+          cta_voltar: "Volver al Sitio",
+          banner_badge: "Atención VIP • Litoral Catarinense",
+          banner_title: "Su Próxima Propiedad o Inversión de <span>Alto Nivel</span> Comienza Aquí",
+          banner_sub: "Cuéntenos qué busca y reciba una selección personalizada con condiciones especiales en Itapema, Balneário Camboriú y Florianópolis.",
+          form_title: "Solicitar Atención Exclusiva",
+          form_sub: "Complete los campos abajo (<span class=\"required-mark\">*</span> obligatorios) para preparar las mejores opciones para su perfil.",
+          lbl_nome: "Nombre Completo",
+          ph_nome: "Ingrese su nombre completo",
+          err_nome: "Por favor, ingrese su nombre completo.",
+          lbl_email: "Correo Electrónico",
+          ph_email: "sucorreo@ejemplo.com",
+          err_email: "Por favor, ingrese un correo electrónico válido.",
+          lbl_wpp: "WhatsApp",
+          err_wpp: "Por favor, ingrese un número de WhatsApp válido.",
+          lbl_obj: "Objetivo",
+          opt_obj_0: "Seleccione su objetivo...",
+          opt_obj_1: "Comprar propiedad para vivir",
+          opt_obj_2: "Invertir en el litoral catarinense",
+          opt_obj_3: "Agendar visita VIP",
+          opt_obj_4: "Recibir lista de precios y condiciones",
+          opt_obj_5: "Vender o tasar mi propiedad",
+          opt_obj_6: "Consultoría en financiación / documentación",
+          err_obj: "Por favor, seleccione su objetivo.",
+          lbl_imovel: "Propiedad de Interés",
+          opt_imo_0: "Seleccione la propiedad u opción deseada...",
+          opt_imo_1: "Lanzamiento Exclusivo Frente al Mar en Itapema – SC (20% OFF al contado)",
+          opt_imo_2: "Residencia Frente al Mar Contemporánea – Meia Praia, Itapema (R$ 3.900.000,00)",
+          opt_imo_3: "Mansión Futurista Integrada a la Naturaleza – Condominio Cerrado (R$ 5.000.000,00)",
+          opt_imo_4: "Otras Propiedades en Itapema, Balneário Camboriú o Florianópolis",
+          opt_imo_5: "Tasación / Captación de Propiedad (Soy Propietario)",
+          err_imovel: "Por favor, seleccione una propiedad u opción de interés.",
+          lbl_obs: "Observaciones (opcional)",
+          ph_obs: "Indique preferencias de zona, mejor horario de contacto, forma de pago o dudas específicas...",
+          btn_enviar: "Enviar Solicitud",
+          btn_enviando: "Enviando...",
+          privacy_note: "Atención confidencial y directa con Hélio Dizaró • CRECI-SC 112987.",
+          conf_badge: "Enviado con éxito",
+          conf_title: "¡Enviado con éxito!",
+          conf_msg: "¡Gracias por su contacto! Sus datos fueron registrados con total discreción. En breve, <strong>Hélio Dizaró (CRECI-SC 112987)</strong> se pondrá en contacto por WhatsApp para brindarle una atención personalizada.",
+          conf_summary: "Resumen de su Solicitud",
+          sum_nome: "Nombre Completo:",
+          sum_email: "Correo Electrónico:",
+          sum_wpp: "WhatsApp:",
+          sum_obj: "Objetivo:",
+          sum_imovel: "Propiedad de Interés:",
+          sum_obs: "Observaciones:",
+          side_tag: "Consultoría Especializada",
+          side_desc: "Atención consultiva para inversores, empresarios, profesionales y compradores exigentes que buscan seguridad jurídica y rentabilidad en el litoral.",
+          side_reg: "Registro Profesional",
+          side_wpp: "WhatsApp Directo",
+          side_hr_lbl: "Horario de Atención",
+          side_hr_val: "Lunes a Domingo, de 08:00 a 20:00 hs",
+          side_area_lbl: "Zonas de Cobertura",
+          side_area_val: "Itapema, Balneário Camboriú y Florianópolis – SC",
+          footer_text: "<strong>Hélio Dizaró</strong> — Asesor Inmobiliario Especialista | <strong>CRECI-SC 112987</strong><br>Itapema • Balneário Camboriú • Florianópolis | Atención todos los días de 8h a 20h",
+          send_error: "No fue posible enviar su solicitud en este momento. Por favor, inténtelo nuevamente."
+        },
+        ar: {
+          brand_creci: "مستشار عقاري • CRECI-SC 112987",
+          nav_inicio: "الرئيسية",
+          nav_imoveis: "العقارات",
+          nav_sobre: "من أنا",
+          nav_servicos: "الخدمات",
+          nav_contato: "اتصل بنا",
+          cta_falar: "تحدث مع المستشار",
+          cta_voltar: "العودة إلى الموقع",
+          banner_badge: "خدمة VIP • ساحل سانتا كاتارينا",
+          banner_title: "عقارك أو استثمارك <span>الفاخر</span> القادم يبدأ هنا",
+          banner_sub: "أخبرنا بما تبحث عنه واحصل على ترشيحات مخصصة بشروط خاصة في إيتابيما وبالنياريو كامبوريو وفلوريانوبوليس.",
+          form_title: "طلب خدمة حصرية",
+          form_sub: "املأ الحقول أدناه (<span class=\"required-mark\">*</span> حقول مطلوبة) لأتمكن من إعداد أفضل الخيارات المناسبة لك.",
+          lbl_nome: "الاسم الكامل",
+          ph_nome: "أدخل اسمك الكامل",
+          err_nome: "يرجى إدخال الاسم الكامل.",
+          lbl_email: "البريد الإلكتروني",
+          ph_email: "youremail@example.com",
+          err_email: "يرجى إدخال بريد إلكتروني صحيح.",
+          lbl_wpp: "واتساب",
+          err_wpp: "يرجى إدخال رقم واتساب صحيح.",
+          lbl_obj: "الهدف",
+          opt_obj_0: "اختر هدفك...",
+          opt_obj_1: "شراء عقار للسكن",
+          opt_obj_2: "الاستثمار في ساحل سانتا كاتارينا",
+          opt_obj_3: "حجز زيارة VIP",
+          opt_obj_4: "الحصول على جدول الأسعار والشروط الخاصة",
+          opt_obj_5: "بيع أو تقييم عقاري",
+          opt_obj_6: "استشارات التمويل / الوثائق القانونية",
+          err_obj: "يرجى اختيار الهدف.",
+          lbl_imovel: "العقار المطلوب",
+          opt_imo_0: "اختر العقار أو الخيار المطلوب...",
+          opt_imo_1: "إطلاق حصري على البحر في إيتابيما – SC (خصم 20% نقداً)",
+          opt_imo_2: "شقة عصرية على البحر – ميا برايا، إيتابيما (R$ 3.900.000,00)",
+          opt_imo_3: "فيلا مستقبلية مندمجة مع الطبيعة – مجمع مغلق (R$ 5.000.000,00)",
+          opt_imo_4: "عقارات أخرى في إيتابيما أو بالنياريو كامبوريو أو فلوريانوبوليس",
+          opt_imo_5: "تقييم / تسويق عقار (أنا مالك العقار)",
+          err_imovel: "يرجى اختيار العقار أو الخيار المطلوب.",
+          lbl_obs: "ملاحظات (اختياري)",
+          ph_obs: "أضف تفضيلاتك للحي أو الوقت المناسب للتواصل أو طريقة الدفع أو أي استفسارات...",
+          btn_enviar: "إرسال الطلب",
+          btn_enviando: "جاري الإرسال...",
+          privacy_note: "خدمة سرية ومباشرة مع هيليو ديزارو • CRECI-SC 112987.",
+          conf_badge: "تم الإرسال بنجاح",
+          conf_title: "تم الإرسال بنجاح!",
+          conf_msg: "شكراً لتواصلك معنا! تم تسجيل بياناتك بسرية تامة. سيتواصل معك <strong>هيليو ديزارو (CRECI-SC 112987)</strong> قريباً عبر الواتساب لتقديم خدمة مخصصة.",
+          conf_summary: "ملخص طلبك",
+          sum_nome: "الاسم الكامل:",
+          sum_email: "البريد الإلكتروني:",
+          sum_wpp: "واتساب:",
+          sum_obj: "الهدف:",
+          sum_imovel: "العقار المطلوب:",
+          sum_obs: "ملاحظات:",
+          side_tag: "استشارات متخصصة",
+          side_desc: "خدمة استشارية للمستثمرين ورجال الأعمال والمهنيين الباحثين عن الأمان القانوني والعائد المجزي على ساحل سانتا كاتارينا.",
+          side_reg: "الترخيص المهني",
+          side_wpp: "واتساب مباشر",
+          side_hr_lbl: "ساعات العمل",
+          side_hr_val: "من الاثنين إلى الأحد، 08:00 صباحاً - 08:00 مساءً",
+          side_area_lbl: "مناطق الخدمة",
+          side_area_val: "إيتابيما، بالنياريو كامبوريو وفلوريانوبوليس – SC",
+          footer_text: "<strong>هيليو ديزارو</strong> — مستشار عقاري خبير | <strong>CRECI-SC 112987</strong><br>إيتابيما • بالنياريو كامبوريو • فلوريانوبوليس | خدمة يومية من 8 صباحاً حتى 8 مساءً",
+          send_error: "تعذر إرسال طلبك في الوقت الحالي. يرجى المحاولة مرة أخرى."
+        }
+      };
+
+      let currentLanguage = "pt";
+
+      function applyLanguage(lang) {
+        currentLanguage = translations[lang] ? lang : "pt";
+        const dict = translations[currentLanguage];
+
+        document.documentElement.lang = currentLanguage === "pt" ? "pt-BR" : currentLanguage;
+        document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) {
+            el.innerHTML = dict[key];
+          }
+        });
+
+        document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n-placeholder");
+          if (dict[key]) {
+            el.setAttribute("placeholder", dict[key]);
+          }
+        });
+
+        document.querySelectorAll(".lang-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === currentLanguage);
+        });
+
+        try {
+          localStorage.setItem("site_lang", currentLanguage);
+        } catch (e) {}
+      }
+
+      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const clickedLang = btn.getAttribute("data-lang");
+          const nextLang = currentLanguage === clickedLang ? "pt" : clickedLang;
+          applyLanguage(nextLang);
+        });
+      });
+
+      const savedLang = (function () {
+        try {
+          return localStorage.getItem("site_lang") || "pt";
+        } catch (e) {
+          return "pt";
+        }
+      })();
+      if (savedLang !== "pt") {
+        applyLanguage(savedLang);
+      }
+
+      // Menu mobile
+      const menuToggle = document.getElementById("menuToggle");
+      const navMobile = document.getElementById("navMobile");
+
+      menuToggle.addEventListener("click", function () {
+        const isOpen = navMobile.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      // Máscara simples para WhatsApp
+      const whatsappInput = document.getElementById("whatsapp");
+      whatsappInput.addEventListener("input", function (e) {
+        let digits = e.target.value.replace(/\D/g, "").slice(0, 11);
+        if (digits.length > 10) {
+          e.target.value = digits.replace(/^(\d{2})(\d{5})(\d{4}).*/, "($1) $2-$3");
+        } else if (digits.length > 6) {
+          e.target.value = digits.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, "($1) $2-$3");
+        } else if (digits.length > 2) {
+          e.target.value = digits.replace(/^(\d{2})(\d{0,5})/, "($1) $2");
+        } else if (digits.length > 0) {
+          e.target.value = digits.replace(/^(\d{0,2})/, "($1");
+        }
+      });
+
+      // Validação e envio para o Google Sheets com URLSearchParams
+      const form = document.getElementById("leadForm");
+      const formContainer = document.getElementById("formContainer");
+      const confirmationBox = document.getElementById("confirmationBox");
+      const btnEnviar = document.getElementById("btnEnviar");
+
+      const nomeInput = document.getElementById("nome");
+      const emailInput = document.getElementById("email");
+      const objetivoSelect = document.getElementById("objetivo");
+      const imovelSelect = document.getElementById("imovel");
+      const observacoesInput = document.getElementById("observacoes");
+
+      function setFieldError(inputEl, errorId, hasError) {
+        const errorEl = document.getElementById(errorId);
+        if (hasError) {
+          inputEl.classList.add("invalid");
+          errorEl.classList.add("visible");
+        } else {
+          inputEl.classList.remove("invalid");
+          errorEl.classList.remove("visible");
+        }
+      }
+
+      [nomeInput, emailInput, whatsappInput, objetivoSelect, imovelSelect].forEach(function (field) {
+        field.addEventListener("input", function () {
+          field.classList.remove("invalid");
+          const err = document.getElementById("erro-" + field.id);
+          if (err) err.classList.remove("visible");
+        });
+      });
+
+      function showConfirmation(nomeVal, emailVal, whatsappVal, obsVal) {
+        const objetivoTexto = objetivoSelect.options[objetivoSelect.selectedIndex].text;
+        const imovelTexto = imovelSelect.options[imovelSelect.selectedIndex].text;
+
+        document.getElementById("resumo-nome").textContent = nomeVal;
+        document.getElementById("resumo-email").textContent = emailVal;
+        document.getElementById("resumo-whatsapp").textContent = whatsappVal;
+        document.getElementById("resumo-objetivo").textContent = objetivoTexto;
+        document.getElementById("resumo-imovel").textContent = imovelTexto;
+
+        const obsRow = document.getElementById("resumo-obs-row");
+        if (obsVal) {
+          document.getElementById("resumo-observacoes").textContent = obsVal;
+          obsRow.style.display = "flex";
+        } else {
+          obsRow.style.display = "none";
+        }
+
+        formContainer.style.display = "none";
+        confirmationBox.classList.add("active");
+        confirmationBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const nomeVal = nomeInput.value.trim();
+        const emailVal = emailInput.value.trim();
+        const whatsappVal = whatsappInput.value.trim();
+        const whatsappDigits = whatsappVal.replace(/\D/g, "");
+        const objetivoVal = objetivoSelect.value.trim();
+        const imovelVal = imovelSelect.value.trim();
+        const obsVal = observacoesInput.value.trim();
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        const nomeInvalid = nomeVal.length < 2;
+        const emailInvalid = !emailPattern.test(emailVal);
+        const whatsappInvalid = whatsappDigits.length < 10;
+        const objetivoInvalid = objetivoVal === "";
+        const imovelInvalid = imovelVal === "";
+
+        setFieldError(nomeInput, "erro-nome", nomeInvalid);
+        setFieldError(emailInput, "erro-email", emailInvalid);
+        setFieldError(whatsappInput, "erro-whatsapp", whatsappInvalid);
+        setFieldError(objetivoSelect, "erro-objetivo", objetivoInvalid);
+        setFieldError(imovelSelect, "erro-imovel", imovelInvalid);
+
+        if (nomeInvalid) {
+          nomeInput.focus();
+          return;
+        }
+        if (emailInvalid) {
+          emailInput.focus();
+          return;
+        }
+        if (whatsappInvalid) {
+          whatsappInput.focus();
+          return;
+        }
+        if (objetivoInvalid) {
+          objetivoSelect.focus();
+          return;
+        }
+        if (imovelInvalid) {
+          imovelSelect.focus();
+          return;
+        }
+
+        const dict = translations[currentLanguage];
+        btnEnviar.disabled = true;
+        btnEnviar.textContent = dict.btn_enviando;
+
+        const params = new URLSearchParams();
+        params.append("nome", nomeVal);
+        params.append("email", emailVal);
+        params.append("whatsapp", whatsappVal);
+        params.append("objetivo", objetivoVal);
+        params.append("imovel", imovelVal);
+        params.append("observacoes", obsVal);
+
+        if (!SCRIPT_URL || SCRIPT_URL === "https://script.google.com/macros/s/AKfycby9hM5qr2fp-Ne6AglQM6x6C9o1FfIfyUhQqjnlaWMOpXyVTCj_XuVn3QZvJcdtxinm/exec") {
+          showConfirmation(nomeVal, emailVal, whatsappVal, obsVal);
+          btnEnviar.disabled = false;
+          btnEnviar.textContent = dict.btn_enviar;
+          return;
+        }
+
+        fetch(SCRIPT_URL, {
+          method: "POST",
+          body: params,
+          mode: "no-cors"
+        })
+          .then(function () {
+            showConfirmation(nomeVal, emailVal, whatsappVal, obsVal);
+          })
+          .catch(function () {
+            alert(dict.send_error);
+          })
+          .finally(function () {
+            btnEnviar.disabled = false;
+            btnEnviar.textContent = dict.btn_enviar;
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
